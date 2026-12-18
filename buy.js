@@ -4,6 +4,8 @@
  * Контракт прокси (финальный, 2026-10-25): все вызовы POST + `Authorization: Bearer <ключ>`;
  *   /v1/quota, /v1/orders, /v1/orders/list, /v1/orders/status, /v1/orders/txid, /v1/orders/claim.
  * Реквизиты (адрес, сумма, комментарий) приходят ТОЛЬКО с сервера — в этом файле их нет и быть не должно.
+ * Звёзды Telegram (с 18.12.2026): pay { amount — ЧИСЛО, currency 'XTR', deeplink t.me/velourmebot?start=<номер заказа> }.
+ *   Платят внутри Telegram по счёту бота; ключа в ссылке нет, страница только опрашивает статус.
  * Ключ живёт в памяти вкладки и никуда не сохраняется: после перезагрузки страницы его вставляют снова,
  * открытые заказы сервер покажет по ключу.
  */
@@ -44,6 +46,7 @@
     payGram:         { ru: 'Оплата в gram', en: 'Pay with gram' },
     payUsdt:         { ru: 'Оплата USDT (TRC-20)', en: 'Pay with USDT (TRC-20)' },
     payPaxum:        { ru: 'Оплата через Paxum', en: 'Pay via Paxum' },
+    payStars:        { ru: 'Оплата звёздами Telegram', en: 'Pay with Telegram Stars' },
     fAmount:         { ru: 'Сумма', en: 'Amount' },
     fAddress:        { ru: 'Адрес', en: 'Address' },
     fComment:        { ru: 'Комментарий к переводу', en: 'Transfer comment' },
@@ -57,9 +60,14 @@
     warnGram:        { ru: 'Комментарий обязателен: по нему мы находим ваш перевод. Без комментария платёж не привяжется к заказу.', en: 'The comment is required: it is how we find your transfer. Without it the payment will not be matched to the order.' },
     warnUsdt:        { ru: 'Переводите ровно эту сумму и только в сети TRC-20. По сумме мы узнаём ваш перевод, поэтому она должна дойти точно. Если биржа вычитает комиссию из суммы, укажите при отправке столько, чтобы дошло ровно {amount}. Другая сеть — потеря средств.', en: 'Send exactly this amount, and only on the TRC-20 network. We recognise your transfer by the amount, so it must arrive exactly. If your exchange deducts a fee from the amount, enter enough so that exactly {amount} arrives. A different network means lost funds.' },
     warnPaxum:       { ru: 'Укажите этот код в комментарии к переводу — по нему мы найдём платёж. Подтверждаем вручную, обычно в течение дня.', en: 'Put this code in the transfer comment — that is how we find the payment. We confirm by hand, usually within a day.' },
+    starsNote:       { ru: 'Звёзды Telegram. Если их не хватит, Telegram предложит купить и покажет цену.', en: 'Telegram Stars. If you do not have enough, Telegram will offer to buy them and show the price.' },
+    starsHow:        { ru: 'Нажмите кнопку — откроется наш бот в Telegram. Если внизу появится кнопка «Запустить», нажмите её: бот покажет заказ и пришлёт счёт. После оплаты эта страница обновится сама.', en: 'Press the button to open our bot in Telegram. If a Start button appears at the bottom, press it: the bot shows your order and sends an invoice. Once you pay, this page updates by itself.' },
+    starsQr:         { ru: 'Telegram у вас на телефоне? Отсканируйте код камерой — откроется бот с этим заказом.', en: 'Telegram on your phone? Scan the code with its camera to open the bot with this order.' },
+    openTelegram:    { ru: 'Оплатить в Telegram', en: 'Pay in Telegram' },
     waiting:         { ru: 'Ждём перевод. Проверяем каждые 10 секунд.', en: 'Waiting for the transfer. Checking every 10 seconds.' },
     waitingTx:       { ru: 'Проверяем перевод в сети…', en: 'Checking the transfer on the network…' },
     waitingReview:   { ru: 'Заявка принята. Проверяем вручную — обычно в течение дня.', en: 'Request received. We are checking it by hand — usually within a day.' },
+    waitingStars:    { ru: 'Ждём оплату в Telegram. Проверяем каждые 10 секунд.', en: 'Waiting for the payment in Telegram. Checking every 10 seconds.' },
     closeOk:         { ru: 'Страницу можно закрыть: когда платёж дойдёт, подписка включится сама. Чтобы вернуться к этому счёту, откройте страницу и вставьте ключ ещё раз.', en: 'You can close this page: once the payment arrives, the subscription switches on by itself. To return to this invoice, open the page and paste your key again.' },
     timer:           { ru: 'Счёт действует ещё {t}', en: 'Invoice valid for {t}' },
     txLabel:         { ru: 'Если подписка не включилась за пару минут, вставьте ID транзакции (TxID)', en: 'If the subscription has not switched on within a couple of minutes, paste the transaction ID (TxID)' },
@@ -70,11 +78,12 @@
     expired:         { ru: 'Счёт истёк, оплата по нему уже не привяжется.', en: 'This invoice has expired; a payment to it will no longer be matched.' },
     newInvoice:      { ru: 'Создать новый счёт', en: 'Create a new invoice' },
     rejected:        { ru: 'Платёж не подтверждён.', en: 'The payment was not confirmed.' },
+    rejectedStars:   { ru: 'Оплата пришла, но включить подписку на этот ключ не удалось. Напишите нашему боту команду /paysupport — вернём звёзды или включим подписку вручную:', en: 'The payment arrived, but the subscription could not be switched on for this key. Send /paysupport to our bot — we will refund the Stars or switch the subscription on by hand:' },
     support:         { ru: 'Если вы уверены, что оплатили, напишите в поддержку с данными перевода.', en: 'If you are sure you paid, contact support with your transfer details.' },
     doneTitle:       { ru: 'Подписка {tier} оплачена', en: '{tier} subscription paid' },
     doneNow:         { ru: 'Действует до {date}.', en: 'Active until {date}.' },
     doneQueued:      { ru: 'Оплата встала в очередь: начнётся {date}, когда кончится текущий месяц. Оплачено вперёд: {n}.', en: 'The payment is queued: it starts on {date}, when the current month ends. Paid ahead: {n}.' },
-    mName:           { gram: { ru: 'gram', en: 'gram' }, usdt: { ru: 'USDT', en: 'USDT' }, paxum: { ru: 'Paxum', en: 'Paxum' } },
+    mName:           { gram: { ru: 'gram', en: 'gram' }, usdt: { ru: 'USDT', en: 'USDT' }, paxum: { ru: 'Paxum', en: 'Paxum' }, stars: { ru: 'звёзды Telegram', en: 'Telegram Stars' } },
     reason: {
       tx_not_found:    { ru: 'Транзакция не найдена в сети. Проверьте ID или подождите пару минут.', en: 'Transaction not found on the network. Check the ID or wait a couple of minutes.' },
       tx_unconfirmed:  { ru: 'Транзакция ещё не подтверждена сетью. Попробуйте через минуту.', en: 'The transaction is not yet confirmed by the network. Try again in a minute.' },
@@ -291,7 +300,7 @@
   function renderPay() {
     var o = state.order; if (!o) return;
     var p = o.pay || {}, m = o.method, html = '';
-    payTitle.textContent = m === 'gram' ? t('payGram') : m === 'usdt' ? t('payUsdt') : t('payPaxum');
+    payTitle.textContent = m === 'gram' ? t('payGram') : m === 'usdt' ? t('payUsdt') : m === 'stars' ? t('payStars') : t('payPaxum');
 
     if (o.status === 'paid') { renderDone(); showStep('done'); return; }
 
@@ -302,8 +311,10 @@
       payBody.innerHTML = html; bindPay(); return;
     }
     if (o.status === 'rejected') {
-      html = '<p class="pay-warn">' + esc(t('rejected')) + ' ' + esc(tReason(o.reasonCode) || o.reason || '') + '</p>'
-        + '<p>' + esc(t('support')) + ' <a href="https://t.me/velourapp">t.me/velourapp</a> · <a href="mailto:sale@velourff.com">sale@velourff.com</a></p>'
+      html = (m === 'stars'
+        ? '<p class="pay-warn">' + esc(t('rejectedStars')) + ' <a href="https://t.me/velourmebot">@velourmebot</a></p>'
+        : '<p class="pay-warn">' + esc(t('rejected')) + ' ' + esc(tReason(o.reasonCode) || o.reason || '') + '</p>'
+          + '<p>' + esc(t('support')) + ' <a href="https://t.me/velourapp">t.me/velourapp</a> · <a href="mailto:sale@velourff.com">sale@velourff.com</a></p>')
         + '<div class="buy-nav"><button type="button" class="btn btn-primary" id="pay-new">' + esc(t('newInvoice')) + '</button></div>';
       payBody.innerHTML = html; bindPay(); return;
     }
@@ -331,6 +342,18 @@
           + '<p class="buy-error" id="tx-error" role="alert"' + (o.reasonCode ? '' : ' hidden') + '>' + esc(tReason(o.reasonCode) || o.reason || '') + '</p></form>';
       }
       wait = waitLine(o);
+    } else if (m === 'stars') {
+      // Звёзды платят только внутри Telegram: ссылка ведёт в бот с номером заказа (ключа в ней нет), бот выставляет счёт
+      // на этот заказ. Сумма приходит ЧИСЛОМ. Ссылку пускаем только вида t.me/<бот>?start=<номер>, иначе кнопки нет.
+      var tg = /^https:\/\/t\.me\/[A-Za-z0-9_]{5,32}\?start=[A-Za-z0-9_-]{1,64}$/.test(p.deeplink || '') ? p.deeplink : '';
+      qr = tg ? qrSvg(tg) : '';
+      fields += '<div class="pay-field"><div class="buy-label">' + esc(t('fAmount')) + '</div>'
+        + '<div class="pay-value"><code class="mono big">' + esc(p.amount) + ' ⭐</code></div></div>';
+      fields += '<p class="buy-hint" style="margin:-6px 0 12px">' + esc(t('starsNote')) + '</p>';
+      fields += '<p>' + esc(t('starsHow')) + '</p>';
+      if (tg) fields += '<div class="buy-nav" style="justify-content:flex-start"><a class="btn btn-primary" href="' + esc(tg) + '" target="_blank" rel="noopener noreferrer">' + esc(t('openTelegram')) + '</a></div>';
+      if (qr) fields += '<p class="buy-hint">' + esc(t('starsQr')) + '</p>';
+      wait = waitLine(o);
     } else {
       fields += field(t('fAmount'), '$' + p.amount, true, p.amount);
       fields += field(t('fRecipient'), p.email || '');
@@ -349,7 +372,7 @@
     payBody.innerHTML = html; bindPay(); tick();
   }
   function waitLine(o) {
-    var txt = o.status === 'checking' ? t('waitingTx') : o.status === 'awaiting_review' ? t('waitingReview') : t('waiting');
+    var txt = o.status === 'checking' ? t('waitingTx') : o.status === 'awaiting_review' ? t('waitingReview') : o.method === 'stars' ? t('waitingStars') : t('waiting');
     var timer = (o.status === 'pending' && o.expiresAt) ? ' <span class="pay-timer" id="pay-timer"></span>' : '';
     return '<div class="pay-wait"><span class="dot"></span><span>' + esc(txt) + timer + '</span></div>';
   }

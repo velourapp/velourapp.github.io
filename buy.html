@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261104">
+<link rel="stylesheet" href="style.css?v=20261218">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -140,6 +140,12 @@
           <span data-lang="ru">Из любого кошелька с поддержкой gram. Подтверждается автоматически, обычно за несколько минут.</span>
           <span data-lang="en">From any wallet that supports gram. Confirmed automatically, usually within minutes.</span>
         </label>
+        <label class="buy-option" data-method="stars">
+          <input type="radio" name="method" value="stars">
+          <span class="buy-option-head">⭐ <span data-lang="ru">Звёзды Telegram</span><span data-lang="en">Telegram Stars</span></span>
+          <span data-lang="ru">Счёт в нашем боте в Telegram, звёзды покупаются там же. Подтверждается автоматически, сразу после оплаты.</span>
+          <span data-lang="en">An invoice in our Telegram bot; Stars are bought right there. Confirmed automatically, right after payment.</span>
+        </label>
         <label class="buy-option" data-method="paxum">
           <input type="radio" name="method" value="paxum">
           <span class="buy-option-head">🏦 Paxum</span>
@@ -214,8 +220,8 @@
   </div>
 </footer>
 
-<script src="lang.js?v=20261104" defer></script>
-<script src="assets/qrcode.js?v=20261104" defer></script>
-<script src="buy.js?v=20261104" defer></script>
+<script src="lang.js?v=20261218" defer></script>
+<script src="assets/qrcode.js?v=20261218" defer></script>
+<script src="buy.js?v=20261218" defer></script>
 </body>
 </html>
