@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261218">
+<link rel="stylesheet" href="style.css?v=20261222">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -38,7 +38,7 @@
   <div class="container">
     <a class="logo" href="index.html">Velour</a>
     <div class="header-right">
-      <nav class="main-nav" aria-label="Основная навигация">
+      <nav class="main-nav" aria-label="Main navigation" data-aria-ru="Основная навигация" data-aria-en="Main navigation">
         <a href="index.html#features"><span data-lang="ru">Возможности</span><span data-lang="en">Features</span></a>
         <a href="index.html#pricing"><span data-lang="ru">Тарифы</span><span data-lang="en">Pricing</span></a>
         <a href="index.html#support"><span data-lang="ru">Поддержка</span><span data-lang="en">Support</span></a>
@@ -61,7 +61,7 @@
       <p data-lang="en">No accounts, no card. All you need is the subscription key from the extension — the payment is tied to it, nothing to reconfigure.</p>
     </div>
 
-    <ol class="buy-steps" aria-label="Шаги">
+    <ol class="buy-steps" aria-label="Steps" data-aria-ru="Шаги" data-aria-en="Steps">
       <li data-step="key"    class="is-current"><span data-lang="ru">Ключ</span><span data-lang="en">Key</span></li>
       <li data-step="tier"><span data-lang="ru">Тариф</span><span data-lang="en">Plan</span></li>
       <li data-step="method"><span data-lang="ru">Способ</span><span data-lang="en">Method</span></li>
@@ -102,7 +102,7 @@
       <p data-lang="en">Same features, the only difference is volume. You pay for 30 days and renew manually — no automatic charges.</p>
       <p class="buy-hint" id="tier-note"></p>
 
-      <div class="buy-choice" role="radiogroup" aria-label="Тариф">
+      <div class="buy-choice" role="radiogroup" aria-label="Plan" data-aria-ru="Тариф" data-aria-en="Plan">
         <label class="buy-option" data-tier="base">
           <input type="radio" name="tier" value="base">
           <span class="buy-option-head">💎 BASE <b>$9.99</b></span>
@@ -127,7 +127,7 @@
     <section class="buy-card" data-panel="method" hidden>
       <h3><span data-lang="ru">Способ оплаты</span><span data-lang="en">Payment method</span></h3>
 
-      <div class="buy-choice" role="radiogroup" aria-label="Способ оплаты">
+      <div class="buy-choice" role="radiogroup" aria-label="Payment method" data-aria-ru="Способ оплаты" data-aria-en="Payment method">
         <label class="buy-option" data-method="usdt">
           <input type="radio" name="method" value="usdt">
           <span class="buy-option-head">💵 USDT <small>TRC-20</small></span>
@@ -196,8 +196,8 @@
       <span data-lang="en">Payment details come from our server over a secure connection. Verify the amount and address on this page — we never send them in messages.</span>
     </p>
     <p class="buy-foot">
-      <span data-lang="ru">Что-то не так? <a href="https://t.me/velourapp">Канал поддержки</a> или <a href="mailto:sale@velourff.com">sale@velourff.com</a>.</span>
-      <span data-lang="en">Something off? <a href="https://t.me/velourapp">Support channel</a> or <a href="mailto:sale@velourff.com">sale@velourff.com</a>.</span>
+      <span data-lang="ru">Что-то не так? <a href="https://t.me/velourmebot">Поддержка в Телеграме</a> или <a href="mailto:sale@velourff.com">sale@velourff.com</a>.</span>
+      <span data-lang="en">Something off? <a href="https://t.me/velourmebot">Support on Telegram</a> or <a href="mailto:sale@velourff.com">sale@velourff.com</a>.</span>
     </p>
 
   </div>
@@ -212,7 +212,8 @@
         <a href="whitepaper.html"><span data-lang="ru">Как мы обращаемся с данными</span><span data-lang="en">How we handle data</span></a>
         <a href="security.html"><span data-lang="ru">Безопасность</span><span data-lang="en">Security</span></a>
         <a href="terms.html"><span data-lang="ru">Условия</span><span data-lang="en">Terms</span></a>
-        <a href="https://t.me/velourapp"><span data-lang="ru">Поддержка</span><span data-lang="en">Support</span></a>
+        <a href="https://t.me/velourmebot"><span data-lang="ru">Поддержка</span><span data-lang="en">Support</span></a>
+        <a href="https://t.me/velourapp"><span data-lang="ru">Канал в Телеграме</span><span data-lang="en">Telegram channel</span></a>
       </div>
     </div>
     <p class="footer-disclaimer" data-lang="ru">Velour — независимый инструмент: он не связан с Fansly, и Fansly его не одобряла.</p>
@@ -220,8 +221,8 @@
   </div>
 </footer>
 
-<script src="lang.js?v=20261218" defer></script>
-<script src="assets/qrcode.js?v=20261218" defer></script>
-<script src="buy.js?v=20261218" defer></script>
+<script src="lang.js?v=20261222" defer></script>
+<script src="assets/qrcode.js?v=20261222" defer></script>
+<script src="buy.js?v=20261222" defer></script>
 </body>
 </html>

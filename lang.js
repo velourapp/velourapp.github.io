@@ -30,6 +30,12 @@
       var btn = buttons[i];
       btn.setAttribute('aria-pressed', btn.getAttribute('data-set-lang') === lang ? 'true' : 'false');
     }
+
+    // Подписи для экранных дикторов — на языке страницы: data-aria-ru / data-aria-en.
+    var labeled = document.querySelectorAll('[data-aria-' + lang + ']');
+    for (var j = 0; j < labeled.length; j++) {
+      labeled[j].setAttribute('aria-label', labeled[j].getAttribute('data-aria-' + lang));
+    }
   }
 
   function setLang(lang) {

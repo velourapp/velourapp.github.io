@@ -78,6 +78,7 @@
     expired:         { ru: 'Счёт истёк, оплата по нему уже не привяжется.', en: 'This invoice has expired; a payment to it will no longer be matched.' },
     newInvoice:      { ru: 'Создать новый счёт', en: 'Create a new invoice' },
     rejected:        { ru: 'Платёж не подтверждён.', en: 'The payment was not confirmed.' },
+    reasonOther:     { ru: 'Платёж не подтверждён. Напишите в поддержку.', en: 'The payment was not confirmed. Please contact support.' },
     rejectedStars:   { ru: 'Оплата пришла, но включить подписку на этот ключ не удалось. Напишите нашему боту команду /paysupport — вернём звёзды или включим подписку вручную:', en: 'The payment arrived, but the subscription could not be switched on for this key. Send /paysupport to our bot — we will refund the Stars or switch the subscription on by hand:' },
     support:         { ru: 'Если вы уверены, что оплатили, напишите в поддержку с данными перевода.', en: 'If you are sure you paid, contact support with your transfer details.' },
     doneTitle:       { ru: 'Подписка {tier} оплачена', en: '{tier} subscription paid' },
@@ -313,8 +314,8 @@
     if (o.status === 'rejected') {
       html = (m === 'stars'
         ? '<p class="pay-warn">' + esc(t('rejectedStars')) + ' <a href="https://t.me/velourmebot">@velourmebot</a></p>'
-        : '<p class="pay-warn">' + esc(t('rejected')) + ' ' + esc(tReason(o.reasonCode) || o.reason || '') + '</p>'
-          + '<p>' + esc(t('support')) + ' <a href="https://t.me/velourapp">t.me/velourapp</a> · <a href="mailto:sale@velourff.com">sale@velourff.com</a></p>')
+        : '<p class="pay-warn">' + esc(t('rejected')) + ' ' + esc(tReason(o.reasonCode)) + '</p>'
+          + '<p>' + esc(t('support')) + ' <a href="https://t.me/velourmebot">@velourmebot</a> · <a href="mailto:sale@velourff.com">sale@velourff.com</a></p>')
         + '<div class="buy-nav"><button type="button" class="btn btn-primary" id="pay-new">' + esc(t('newInvoice')) + '</button></div>';
       payBody.innerHTML = html; bindPay(); return;
     }
@@ -339,7 +340,7 @@
         extra = '<form id="tx-form" class="buy-form"><label class="buy-label" for="tx-input">' + esc(t('txLabel')) + '</label>'
           + '<div class="buy-row"><input id="tx-input" class="buy-input mono" type="text" spellcheck="false" autocapitalize="off" placeholder="64 hex" required>'
           + '<button type="submit" class="btn btn-primary">' + esc(t('txCheck')) + '</button></div>'
-          + '<p class="buy-error" id="tx-error" role="alert"' + (o.reasonCode ? '' : ' hidden') + '>' + esc(tReason(o.reasonCode) || o.reason || '') + '</p></form>';
+          + '<p class="buy-error" id="tx-error" role="alert"' + (o.reasonCode ? '' : ' hidden') + '>' + esc(tReason(o.reasonCode) || t('reasonOther')) + '</p></form>';
       }
       wait = waitLine(o);
     } else if (m === 'stars') {
