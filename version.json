@@ -1,7 +1,7 @@
 {
   "_note": "Канал обновлений. Читает background.checkVersion → velourapp.github.io/version.json. Баннер в панели показывается ТОЛЬКО установкам из архива (версию из Chrome Web Store обновляет сам магазин) и ТОЛЬКО если version здесь БОЛЬШЕ версии в manifest.json у пользователя. Между релизами держать равной версии, которая сейчас в магазине, — тогда баннера нет, но канал живой. Поднимать, когда новая версия появится в Chrome Web Store, а не в момент бампа манифеста: баннер ведёт на страницу установки, оттуда в магазин. url — куда ведёт баннер (страница установки); хост только velourapp.github.io, github.com или objects.githubusercontent.com — другой расширение отбрасывает, и кнопки в баннере нет. notes — одна строка ≤300 знаков, показывается всем, поэтому RU · EN.",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "url": "https://velourapp.github.io/downloads",
-  "notes": "1.4.0: «План постов» ставит посты в расписание Fansly по плану, Velour понимает Fansly на любом из 17 языков, новые фильтры каталога, «CRM» теперь «Фаны». · Post plan schedules your Fansly posts, Velour reads Fansly in any of its 17 languages, new catalog filters, “CRM” is now “Fans”.",
-  "updated": "2026-12-21"
+  "notes": "1.4.1: курсор остаётся в рабочей панели, пока ответ переводится и уходит фану; плавающее окно чата Fansly не путается с чатом на странице. · The cursor stays in the work panel while a reply is translated and sent; the floating Fansly chat window is no longer mixed up with the chat on the page.",
+  "updated": "2026-12-23"
 }
